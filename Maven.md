@@ -88,7 +88,7 @@ plugins : 빌드에서 사용할 플러그인
 	`</plugins>`  
 `</build>	`  
 
-* Repository
+* Repository (저장소)
 의존성을 다운로드 받을 위치의 repository
 기술되지 않을 시 기본적인 위치
 http://repo.maven.apache.org/maven2
