@@ -1,12 +1,12 @@
-## Representational State Transfer 
+### Representational State Transfer 
 웹의 장점을 최대한 활용할 수 있는 아키텍처
 
-## REST 구성
+### REST 구성
 * resource = uri
 * verb = http method (GET,POST,PUT,DELETE)
 * representations
 
-## REST API 규칙
+### REST API 규칙
 * URI 정보의 자원을 표현해야함. 동사보다는 명사 사용
 `GET /member/delete/1`  
 * 자원에 대한 행위는 HTTP Method (GET,POST,PUT,DELETE 등)  
@@ -18,14 +18,14 @@
 * PUT  리소스 수정
 * DELETE 리소스 삭제
 
-## URI 설계 시 주의점
+### URI 설계 시 주의점
 * 마지막에 / 를 포함하지 않음
 * 하이픈(-) 가독성을 높임
 * 밑줄(_)은 URI에 사용하지 않는다.
 * URI 경로는 소문자가 적함
 * 파일 확장자는 URI에 포함시키지 않음.
 
-## HTTP 응답 상태코드  
+### HTTP 응답 상태코드  
 200 정상     
 201 해당 리소스가 성공적으로 생성됨. (POST)    
 400 요청이 부적절    
