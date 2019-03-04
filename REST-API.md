@@ -36,7 +36,4 @@
 301 URI가 변경되었을 떄, 응답 시 Location header에 변경된 URI를 적어줘야함.  
 500 서버에 문제가 있을 때
 
-# PUT VS POST
-
- 
 
