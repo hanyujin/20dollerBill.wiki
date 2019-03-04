@@ -9,7 +9,7 @@
 ## REST API 규칙
 * URI 정보의 자원을 표현해야함. 동사보다는 명사 사용
 `GET /member/delete/1`  
-* 자원에 대한 행위는 HTTP Method (GET,POST,PUT,DELETE 등)
+* 자원에 대한 행위는 HTTP Method (GET,POST,PUT,DELETE 등)  
 `DELETE /members/1`  
 
 ### HTTP METHOD 알맞은 역할
