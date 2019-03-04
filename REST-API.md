@@ -23,7 +23,17 @@
 * 하이픈(-) 가독성을 높임
 * 밑줄(_)은 URI에 사용하지 않는다.
 * URI 경로는 소문자가 적함
-* 파일 확장자는 URI에 포함시키지 않음.
+
+`http://api.example.restapi.org/my-folder/my-doc`  
+`HTTP://API.EXAMPLE.RESTAPI.ORG/my-folder/my-doc`  
+
+`위의 두 URI는 같은 URI입니다. 호스트에서는 대소문자를 구별하지 않기 때문이지요.`  
+
+`http://api.example.restapi.org/my-folder/my-doc`  
+`http://api.example.restapi.org/My-Folder/my-doc`  
+
+`하지만 위의 두 URI는 다른 URI입니다. 뒤에 붙는 path가 대소문자로 구분되기 때문입니다.`  
+* 파일 확장자는 URI에 포함시키지 않음.  
 
 ### HTTP 응답 상태코드  
 200 정상     
