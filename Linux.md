@@ -1,4 +1,7 @@
 ## 명령어
+`$whereis htop`  
+htop이 어느 경로에 저장되어있는지 보여줌
+
 
 ## 디렉토리 구조
 1. / – Root  
@@ -39,19 +42,22 @@ Content of the files that are expected to grow can be found under this directory
 This includes — system log files (/var/log); packages and database files (/var/lib); emails (/var/mail); print queues (/var/spool); lock files (/var/lock); temp files needed across reboots (/var/tmp);  
 
 8. /tmp – Temporary Files  
+컴퓨터를 껐다 키면 사라지는 데이터  
 Directory that contains temporary files created by system and users.  
 Files under this directory are deleted when system is rebooted.  
 
 9. /usr – User Programs  
 Contains binaries, libraries, documentation, and source-code for second level programs.  
 /usr/bin contains binary files for user programs. If you can’t find a user binary under /bin, look under /usr/bin. For example: at, awk, cc, less, scp
-/usr/sbin contains binary files for system administrators. If you can’t find a system binary under /sbin, look under /usr/sbin. For example: atd, cron, sshd, useradd, userdel
-/usr/lib contains libraries for /usr/bin and /usr/sbin
-/usr/local contains users programs that you install from source. For example, when you install apache from source, it goes under /usr/local/apache2
+/usr/sbin contains binary files for system administrators. If you can’t find a system binary under /sbin, look under /usr/**sbin**. For example: atd, cron, sshd, useradd, userdel
+/usr/**lib **contains libraries for /usr/`bin `and /usr/`sbin`
+/usr/`local `contains users programs that you install from source. For example, when you install apache from source, it goes under /usr/local/apache2
 
-10. /home – Home Directories  
+10. /home – Home Directories     
 Home directories for all users to store their personal files.  
-For example: /home/john, /home/nikita
+For example: /home/john, /home/nikita, /home/yujin
+`$ cd ~ `  
+사용자 루트로 바로 이동해줌  
 
 11. /boot – Boot Loader Files  
 Contains boot loader related files.  
@@ -66,7 +72,7 @@ For example: ld-2.11.1.so, libncurses.so.5.7
 13. /opt – Optional add-on Applications  
 opt stands for optional.  
 Contains add-on applications from individual vendors.  
-add-on applications should be installed under either /opt/ or /opt/ sub-directory.
+add-on applications should be **installed **under either /opt/ or /opt/ sub-directory.
 
 14. /mnt – Mount Directory  
 Temporary mount directory where sysadmins can mount filesystems.  
