@@ -1,7 +1,8 @@
 ## 명령어
 `$whereis htop`  
 htop이 어느 경로에 저장되어있는지 보여줌
-
+`$mkdir 폴더명`  
+`$rm -rf 파일명`  
 
 ## 디렉토리 구조
 1. / – Root  
@@ -86,3 +87,30 @@ For examples, /media/cdrom for CD-ROM; /media/floppy for floppy drives;
 srv stands for service.  
 Contains server specific services related data.  
 For example, /srv/cvs contains CVS related data.  
+
+## 프로세스  
+* Storage (SSD, HDD)  
+가격이 저렴  
+저장하고 읽는 속도가 느림  
+용량이 큼  
+프로그램이 깔려있음
+* Memory (RAM)  
+가격이 비쌈  
+실행 할 프로그램을 적재 시킴     
+* Processor (CPU)   
+프로세스를 처리하는 애  
+사용자가 입력하는 command 
+
+##프로세스 모니터링
+`$ps `  
+`$ps aux`  
+`$ps aux | grep apache`  
+아파치를 포함한 프로세스만 출력
+`$sudo kill 프로세스 PID`  
+PID: 프로세스 ID
+`$sudo top`  
+`$sudo htop`  
+MEM - 물리적인 메모리의 크기 
+RES - 실제적인 메모리의 사용량    
+Load average - 프로세스의 점유율   
+1분, 5분, 15분간의 cpu 점유율   
