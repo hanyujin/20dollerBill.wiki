@@ -49,10 +49,14 @@ Files under this directory are deleted when system is rebooted.
 
 9. /usr – User Programs  
 Contains binaries, libraries, documentation, and source-code for second level programs.  
-/usr/bin contains binary files for user programs. If you can’t find a user binary under /bin, look under /usr/bin. For example: at, awk, cc, less, scp
-/usr/sbin contains binary files for system administrators. If you can’t find a system binary under /sbin, look under /usr/**sbin**. For example: atd, cron, sshd, useradd, userdel
-/usr/**lib **contains libraries for /usr/`bin `and /usr/`sbin`
-/usr/`local `contains users programs that you install from source. For example, when you install apache from source, it goes under /usr/local/apache2
+/usr/bin contains binary files for user programs. 
+If you can’t find a user binary under /bin, look under /usr/bin. For example: at, awk, cc, less, scp
+/usr/sbin contains binary files for system administrators. 
+If you can’t find a system binary under /sbin, look under /usr/sbin. 
+For example: atd, cron, sshd, useradd, userdel
+/usr/lib contains libraries for /usr/bin and /usr/sbin
+/usr/local contains users programs that you install from source. 
+For example, when you install apache from source, it goes under /usr/local/apache2
 
 10. /home – Home Directories     
 Home directories for all users to store their personal files.  
@@ -101,16 +105,17 @@ For example, /srv/cvs contains CVS related data.
 프로세스를 처리하는 애  
 사용자가 입력하는 command 
 
-##프로세스 모니터링
+## 프로세스 모니터링
 `$ps `  
 `$ps aux`  
 `$ps aux | grep apache`  
-아파치를 포함한 프로세스만 출력
+아파치를 포함한 프로세스만 출력  
 `$sudo kill 프로세스 PID`  
-PID: 프로세스 ID
+PID: 프로세스 ID  
 `$sudo top`  
 `$sudo htop`  
-MEM - 물리적인 메모리의 크기 
+MEM - 물리적인 메모리의 크기   
 RES - 실제적인 메모리의 사용량    
 Load average - 프로세스의 점유율   
 1분, 5분, 15분간의 cpu 점유율   
+
