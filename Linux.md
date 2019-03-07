@@ -134,7 +134,20 @@ _/etc/cron.d_
 소프트웨어 패키지를 설치할 때 필요한 주기적인 작업을 등록하는 공간으로 사용한다.  
 임의의 사용자 권한으로 실행할 수 있다.  
 
-출처: https://webdir.tistory.com/174 [WEBDIR]
+* crontab 파일 형식 
+
+필  드    의  미    범  위  
+첫번째    분        0-59  
+두번째    시        0-23  
+세번째    일        0-31  
+네번째    월        1-12  
+다섯번째  요일      0-7 (0 또는 7=일요일, 1=월, 2=화,...)  
+여섯번째  사용자명  /etc/crontab, /etc/cron.d 에 저장될 경우 필요  
+일곱번째  작업명령  실행할 명령을 한줄로 쓴다.  
+
+
+
+
 ## 디렉토리 구조
 1. / – Root  
 Every single file and directory starts from the root directory.  
