@@ -107,13 +107,34 @@ $ls, $mkdir, $rm -> not daemon
 `$sudo service apache2 start`  
 `$sudo service apache2 stop`   
 $ps aux | grep apache2  
------------------------
+
+
 $cd /etc
 $cd r
 $cd rc3.d 
 $ls -l
-컴퓨터가 부팅 시 자동으로 daemon이 띄워져야 할 때
+컴퓨터가 부팅 시 자동으로 daemon이 띄워져야 할 때 .....
 
+## cron  
+주기적인 작업 실행 처리  
+crontab (cron table) : cron 의 설정파일  
+`$ps -ef | grep crond  `  
+: 크론의 실행확인  
+ 
+cron은 시작할 때 모든 곳에 설정파일들을 읽어 메모리에 저장해두고 휴지 상태에 들어간다.  
+매 분마다 활성화 된 crontab 파일들이 있는지 확인하고 변경된 경우 설정을 다시 읽어 저장한다.  
+실행할 작업이 있으면 실행시키고 다시 휴지 상태로 들어간다.  
+_/var/spool/cron_
+시스템 개별 사용자를 위한 crontab 파일 위치  
+일반적으로 root 계정용 사용자당 1개 파일을 가짐   
+_/etc/crontab_  
+관리자가 직접 지정한 작업들을 설정, 임의의 사용자 권한으로 실행할 수 있다.  
+시스템 관련 작업들을 등록해 사용하는 곳이다.  
+_/etc/cron.d_
+소프트웨어 패키지를 설치할 때 필요한 주기적인 작업을 등록하는 공간으로 사용한다.  
+임의의 사용자 권한으로 실행할 수 있다.  
+
+출처: https://webdir.tistory.com/174 [WEBDIR]
 ## 디렉토리 구조
 1. / – Root  
 Every single file and directory starts from the root directory.  
