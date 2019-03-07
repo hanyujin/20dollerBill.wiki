@@ -124,10 +124,33 @@ f10 종료 , f1도움말, f4 검색
 1. 데이터를 보관하기 위한 용도  
 2. 명령을 보관하고 있는 실행 파일  
 `$locate 파일명 `  
+`locate *.log`  
 `$man locate  `  
-locate는 database(m locate > up sudo)를 뒤진다. 디렉토리를 뒤지지 않음.  
+ locate는 database(mlocate)를 뒤진다. 디렉토리를 뒤지지 않음.  
+`$sudo updatedb`  
+ mlocate에 접근할 수 있음  
 정보는 컴퓨터 안에 저장되어있는 파일들에 대한 정보  
 빠르게 가져옴.  
 
-$find 
-디렉토리를 뒤짐, 성능은 떨어짐, 현재 상태를 가져옴.
+**$find **  
+디렉토리를 뒤짐, 성능은 떨어짐, 현재 상태를 가져옴.   
+`$find --help | head  `  
+`$find / -name *.log  `  
+`$find ~ -name *.log `   
+ ~: 홈 디렉토리에서 찾겠다.  
+`$find . -type -name test.php`  
+`$find . -type f -name "test.php" -exec rm -f {} \;  `  
+.:현재 디렉토리에서 삭제  
+type: 확장자  (f:files, d:directories, l:symbolic links)
+f: 파일인것  
+-f: 묻지말고 삭제  
+{}: 검색된 파일이 여기 위치  
+`find /usr -type f ! -name '*.txt'`  
+`find /usr -type f ! -empty`  
+ non-empty directories   
+
+**whereis**  
+`$whereis ls`  
+`$echo $PATH`  
+  기본적으로 PATH 가지고 있고, OS 는 PATH 변수에 담겨있는 디렉토리를 검사해서
+  ls 파일이 존재하는지 차례대로 뒤진다.
