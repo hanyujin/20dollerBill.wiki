@@ -27,6 +27,8 @@ RES - 실제적인 메모리의 사용량
 Load average - 프로세스의 점유율   
 1분, 5분, 15분간의 cpu 점유율   
 f10 종료 , f1도움말, f4 검색
+부모 프로세스와 자식 프로세스의 관계를 보려면 `ps -ef`가  
+프로세스 상태를 보는 용도로는 `ps aux`가 더 적당하다  
 
 ## 파일의 위치를 찾는 방법  
 * 데이터를 보관하기 위한 용도  
@@ -99,9 +101,13 @@ enter
 [4] Exit 1 $ls -alR / >result.txt 2> error.log &   
 &: 실행이 끝났음을 알려줌
 
-## Daemon 
-항상 켜져있다.
-$ls, $mkdir, $rm -> not daemon 
+## Daemon   
+항상 켜져있다.  
+$ls, $mkdir, $rm -> not daemon   
+`$sudo service apache2 start`  
+`$sudo service apache2 stop`   
+$ps aux | grep apache2  
+
 
 ## 디렉토리 구조
 1. / – Root  
