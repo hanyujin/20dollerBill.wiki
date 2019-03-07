@@ -1,8 +1,3 @@
-## 명령어
-`$whereis htop`  
-htop이 어느 경로에 저장되어있는지 보여줌  
-`$mkdir 폴더명`    
-`$rm -rf 파일명`   
 
 ## 프로세스  
 * Storage (SSD, HDD)  
@@ -18,6 +13,7 @@ htop이 어느 경로에 저장되어있는지 보여줌
 사용자가 입력하는 command 
 
 ## 프로세스 모니터링  
+* ps명령어  
 `$ps `  
 `$ps aux`  
 `$ps aux | grep apache`  
@@ -33,8 +29,8 @@ Load average - 프로세스의 점유율
 f10 종료 , f1도움말, f4 검색
 
 ## 파일의 위치를 찾는 방법  
-1. 데이터를 보관하기 위한 용도  
-2. 명령을 보관하고 있는 실행 파일  
+* 데이터를 보관하기 위한 용도  
+* 명령을 보관하고 있는 실행 파일  
 `$locate 파일명 `  
 `locate *.log`  
 `$man locate  `  
@@ -44,7 +40,7 @@ f10 종료 , f1도움말, f4 검색
 정보는 컴퓨터 안에 저장되어있는 파일들에 대한 정보  
 빠르게 가져옴.  
 
-**$find**
+* $find
 디렉토리를 뒤짐, 성능은 떨어짐, 현재 상태를 가져옴.  
 `$find --help | head  `  
 `$find / -name *.log  `  
@@ -61,21 +57,22 @@ f: 파일인것
 {}: 검색된 파일이 여기 위치  
  ~: 홈 디렉토리에서 찾겠다. 
 
-**whereis**        
+* whereis        
 `$whereis ls`  
 `$echo $PATH`         
   기본적으로 PATH 가지고 있고, OS 는 PATH 변수에 담겨있는 디렉토리를 검사해서
   ls 파일이 존재하는지 차례대로 뒤진다.
 
-## 백그라운드 실행
-nano text.txt   
-ctrl+z 프로그램이 종료된 것 같지만 종료되지 않음.  
+## 백그라운드 실행  
+`nano `  
+`ctrl+z`   
+ 프로그램이 종료된 것 같지만 종료되지 않음.    
 `$fg  `  
 `$ls `    
-`$jobs` 백그라운드에 존재하는 프로그램 확인  
-`$vim`    
-ctrl+z vim이 백그라운드로 감.
-
+`$jobs`   
+ 백그라운드에 존재하는 프로그램 확인    
+`$vim`  
+ctrl+z vim이 백그라운드로 감.  
 `$jobs`  
 [1]  Stopped nano  
 [2]- Stopped vim  
@@ -102,7 +99,9 @@ enter
 [4] Exit 1 $ls -alR / >result.txt 2> error.log &   
 &: 실행이 끝났음을 알려줌
 
-## 항상실행
+## Daemon 
+항상 켜져있다.
+$ls, $mkdir, $rm -> not daemon 
 
 ## 디렉토리 구조
 1. / – Root  
