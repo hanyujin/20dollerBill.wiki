@@ -105,7 +105,7 @@ For example, /srv/cvs contains CVS related data.
 프로세스를 처리하는 애  
 사용자가 입력하는 command 
 
-## 프로세스 모니터링
+## 프로세스 모니터링  
 `$ps `  
 `$ps aux`  
 `$ps aux | grep apache`  
@@ -133,25 +133,25 @@ f10 종료 , f1도움말, f4 검색
 빠르게 가져옴.  
 
 **$find**
-디렉토리를 뒤짐, 성능은 떨어짐, 현재 상태를 가져옴.   
+디렉토리를 뒤짐, 성능은 떨어짐, 현재 상태를 가져옴.  
 `$find --help | head  `  
 `$find / -name *.log  `  
-`$find ~ -name *.log `   
- ~: 홈 디렉토리에서 찾겠다.  
+`$find ~ -name *.log `    
 `$find . -type -name test.php`  
 `$find . -type f -name "test.php" -exec rm -f {} \;  `  
+`find /usr -type f ! -name '*.txt'`  
+`find /usr -type f ! -empty`  
+!: non-empty directories   
 .:현재 디렉토리에서 삭제  
 type: 확장자  (f:files, d:directories, l:symbolic links)
 f: 파일인것  
 -f: 묻지말고 삭제  
 {}: 검색된 파일이 여기 위치  
-`find /usr -type f ! -name '*.txt'`  
-`find /usr -type f ! -empty`  
- non-empty directories   
+ ~: 홈 디렉토리에서 찾겠다. 
 
-**whereis**  
+**whereis**        
 `$whereis ls`  
-`$echo $PATH`  
+`$echo $PATH`         
   기본적으로 PATH 가지고 있고, OS 는 PATH 변수에 담겨있는 디렉토리를 검사해서
   ls 파일이 존재하는지 차례대로 뒤진다.
 
@@ -159,26 +159,22 @@ nano text.txt
 ctrl+z 프로그램이 종료된 것 같지만 종료되지 않음.  
 `$fg  `  
 `$ls `    
-`$jobs` **백그라운드에 존재하는 프로그램 확인**  
+`$jobs` 백그라운드에 존재하는 프로그램 확인  
 `$vim`    
 ctrl+z vim이 백그라운드로 감.
 
 `$jobs`  
------------------  
 [1]  Stopped nano  
 [2]- Stopped vim  
 [3]+ Stopped nano  
------------------  
 숫자 뒤 +는 $fg 실행 시 바로 실행되는 프로그램  
 숫자 뒤 -는 그 다음 실행되는 프로그램  
 숫자 선택 후 이동하고 싶으면` $fg %2` 로 입력하면됨  
 
 `$jobs`    
------------------    
 [1]  Stopped nano    
 [3]- Stopped nano    
 [4]+ Stopped vim    
------------------    
 
 `$kill %4`    
 `$kill -9 %4`  
@@ -186,3 +182,5 @@ ctrl+z vim이 백그라운드로 감.
 모든 디렉토리를 보여줌  
 `$ls -R / `  
 `$ls -R / >result.txt 2> error.log`  
+`$ls -alR / >result.txt 2> error.log`  
+
