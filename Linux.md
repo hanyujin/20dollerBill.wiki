@@ -107,7 +107,12 @@ $ls, $mkdir, $rm -> not daemon
 `$sudo service apache2 start`  
 `$sudo service apache2 stop`   
 $ps aux | grep apache2  
-
+-----------------------
+$cd /etc
+$cd r
+$cd rc3.d 
+$ls -l
+컴퓨터가 부팅 시 자동으로 daemon이 띄워져야 할 때
 
 ## 디렉토리 구조
 1. / – Root  
