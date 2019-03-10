@@ -1,3 +1,15 @@
+[alias 등록]  
+`$alias cc="clear"`  
+`$unalias cc `    
+
+[vi 사용법]  
+**o** 한줄 띄우고 inset  
+**v** 키 이동하면서 스크롤 됨    
+**y** 복사  
+**p** 붙여넣기  
+**:set number** 소스에 줄넘버 붙여짐  
+**2yy** 2줄 복사  
+**p** 붙여넣기  
 
 ## 프로세스  
 * Storage (SSD, HDD)  
