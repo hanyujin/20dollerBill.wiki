@@ -18,7 +18,9 @@ PermitRootLogin no 설정
 파일을 dir 폴더 명으로 이동시켜줌  
 `$ mv ./dir ./yujin`  
 dir에서 yujin 으로 명칭 바꿔줌 
-  
+`$ df- h`  
+마운트된 리스트보여줌  
+
 [vim]  
 `$ yum install vum `    
 `$ vim dir`  
