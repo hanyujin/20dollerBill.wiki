@@ -1,3 +1,6 @@
+mkdir -p ./test3/test2/test1
+cp -R ./teswt3
+
 [alias 등록]  
 `$alias cc="clear"`  
 `$unalias cc `    
@@ -9,7 +12,26 @@
 **p** 붙여넣기  
 **:set number** 소스에 줄넘버 붙여짐  
 **2yy** 2줄 복사  
-**p** 붙여넣기  
+**p** 붙여넣기   
+**r** 한개만 리플레이스  
+**:?**찾을문자  
+**n** 다음  
+**shift+n**  
+**dd** 한줄삭제  
+**3dd** 세줄삭제  
+**:u** 한개 취소  
+**ctrl + r** 되돌리기 
+
+[user]  
+`$ useradd testyujin`  
+`$ ll /home`  
+`$ passwd testyujin`  
+`$ su testyujin`  
+`$ su `  
+`$ cd /home/testyujin`  
+`$ chmod 600 .test`  
+`$ chown testyujin. test`  
+
 
 ## 프로세스  
 * Storage (SSD, HDD)  
