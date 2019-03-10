@@ -7,7 +7,7 @@
 `$ service iptables restart  `  
 PermitRootLogin no 설정  
 
-
+[Simple command]  
 `$ mkdir -p ./test3/test2/test1`  
 파일 모두 생성  
 `$ cp -R ./teswt3  `  
