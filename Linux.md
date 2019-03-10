@@ -1,5 +1,28 @@
-mkdir -p ./test3/test2/test1
-cp -R ./teswt3
+[보안설정]  
+`$ vi /etc/ssh/sshd_config  `  
+데몬 25000 포트 변경  
+`$ vi /etc/sysconfig/iptables `   
+방화벽 25000 포트 변경  
+`$ service sshd restart  `  
+`$ service iptables restart  `  
+PermitRootLogin no 설정  
+
+
+`$ mkdir -p ./test3/test2/test1`  
+파일 모두 생성  
+`$ cp -R ./teswt3  `  
+하위폴더까지 모두 복사  
+`$ rm -rf 디렉토리명  `  
+디렉토리 삭제  
+`$ mv ./file ./dir/ `     
+파일을 dir 폴더 명으로 이동시켜줌  
+`$ mv ./dir ./yujin`  
+dir에서 yujin 으로 명칭 바꿔줌 
+  
+[vim]  
+`$ yum install vum `    
+`$ vim dir`  
+이동해서 경로이동가능  
 
 [alias 등록]  
 `$alias cc="clear"`  
@@ -14,7 +37,7 @@ cp -R ./teswt3
 **2yy** 2줄 복사  
 **p** 붙여넣기   
 **r** 한개만 리플레이스  
-**:?**찾을문자  
+**:?찾을문자** 문자열 찾기  
 **n** 다음  
 **shift+n**  
 **dd** 한줄삭제  
@@ -30,7 +53,8 @@ cp -R ./teswt3
 `$ su `  
 `$ cd /home/testyujin`  
 `$ chmod 600 .test`  
-`$ chown testyujin. test`  
+`$ chown testyujin. test`    
+`$ chowon root.testyujin test`  
 
 
 ## 프로세스  
