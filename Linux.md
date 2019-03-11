@@ -24,11 +24,7 @@ dir에서 yujin 으로 명칭 바꿔줌
 [vim]  
 `$ yum install vum `    
 `$ vim dir`  
-이동해서 경로이동가능  
-
-[alias 등록]  
-`$alias cc="clear"`  
-`$unalias cc `    
+이동해서 경로이동가능    
 
 [vi 사용법]  
 **o** 한줄 띄우고 inset  
@@ -171,7 +167,6 @@ $ls, $mkdir, $rm -> not daemon
 
 `$cd /etc/rc3.d`  
 `$ls -l`  
-
 S로 시작하는건 컴퓨터가 부팅 시 자동으로 daemon이 띄워져야 할 때  
 K로 시작하는건 컴퓨터가 종료 시 자동으로 실행  
 뒤에 01,02 는 우선순위  
@@ -180,7 +175,14 @@ _이름으로 link를걸어야함_
 
 
 ## cron  
-주기적인 작업 실행 처리  
+정기적으로 작업 처리   
+`$ crontab -e `  
+*/1 * * * * date >> date.log 2>$
+일 분 단위로 시간을 출력해 줌     
+2>$ 에러가 발생하면 표준 출력으로 redirection date.log에 같이 출력됨.  
+
+`$ tail -f date.log`  
+
 crontab (cron table) : cron 의 설정파일  
 `$ps -ef | grep crond  `  
 : 크론의 실행확인  
@@ -198,7 +200,7 @@ _/etc/cron.d_
 소프트웨어 패키지를 설치할 때 필요한 주기적인 작업을 등록하는 공간으로 사용한다.  
 임의의 사용자 권한으로 실행할 수 있다.  
 
-* crontab 파일 형식 
+[crontab 파일 형식]   
 
 필  드    의  미    범  위  
 첫번째    분        0-59  
@@ -209,8 +211,79 @@ _/etc/cron.d_
 여섯번째  사용자명  /etc/crontab, /etc/cron.d 에 저장될 경우 필요  
 일곱번째  작업명령  실행할 명령을 한줄로 쓴다.  
 
+## 쉘  
+$ alias l='ls -al'  
+$ echo $SHELL  
+$ nano .bashrc  
+파일에 bash 실행 시 명령이나 작업을 실행시켜줌.  
+[alias 등록]  
+`$alias cc="clear"`  
+`$unalias cc `  
 
+## 다중 사용자 소개  
+`$ id`     
+uid(userid), gid(groupid)   
+`$ who `   
+이 시스템에 누가 접속했는지 보여줌.  
+`$ ssh -p 3022 kkk@localhost `   
 
+## 관리자와 일반 사용자  
+$ su -root    
+$ sudo passwd -u root   
+$ sudo passwd -l root  
+$ su -root  
+  
+[사용자 추가]  
+$ useradd -m newuser  
+$ cd /home  
+$ ls  
+$ sudo passwd newuser  
+$ su -newuser  
+$ exit  
+$ sudo usermod -a -G sudo newuser  
+$ su -newuser  
+$ sudo pwd   
+newuser도 sudo 명령을 쓸 수 있게 함.  
+
+[권한]  
+_  rw- rw- r-- 1 egoing egoing  0 Dec 4 23:19  perm.txt_  
+첫번째: 타입   
+두번째: access mode ( owner, group, other )   
+[권한추가/삭제]
+`$ chomod o-r perm.txt`    
+모든 사람들에게 read 권한을 뺌    
+`$ chomod o+r perm.txt`  
+권한을 추가함  
+
+[실행의 개념과 권한설정]  
+`$ nano hi-machine.sh`    
+#!/bin/bash  
+echo ihihihihi  
+`$ ./hi-machine.sh `      
+permission denied    
+`$ /bin/bash hi-machine.sh`        
+ihihihihi    
+`$ chomod u+x hi-machine.sh`  
+`$ ./hi-machine.sh`    
+ihihihihi    
+
+[directory의 권한]  
+`$ chmod o+r perm`  
+`$ chmod o-r perm`  
+`$ chmod -R o+w perm`   
+디렉토리 내에 있는 모든 디렉토리의 옵션을 변경  
+
+`$ chmod 111 perm.txt`  
+--x--x--x  
+`$ chmod 110 perm.txt`  
+--x--x---  
+`$ chmod 777 perm.txt`  
+rwxrwxrwx  
+  
+`$ chomod (ugoa)+-=(wrx)  `  
+u(user)g(group)o(other)a(all) +,-,=w (write)r(read)x(excute)  
+
+      
 
 ## 디렉토리 구조
 1. / – Root  
