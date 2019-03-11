@@ -120,10 +120,10 @@ f: 파일인것
  ~: 홈 디렉토리에서 찾겠다. 
 
 * whereis        
-`$whereis ls`  
+`$whereis ls`   
 `$echo $PATH`         
   기본적으로 PATH 가지고 있고, OS 는 PATH 변수에 담겨있는 디렉토리를 검사해서
-  ls 파일이 존재하는지 차례대로 뒤진다.
+  ls 파일이 존재하는지 차례대로 뒤진다. '환경변수'
 
 ## 백그라운드 실행  
 `nano `  
@@ -166,14 +166,18 @@ enter
 $ls, $mkdir, $rm -> not daemon   
 `$sudo service apache2 start`  
 `$sudo service apache2 stop`   
-$ps aux | grep apache2  
+`$ps aux | grep apache2  `  
 
 
-$cd /etc
-$cd r
-$cd rc3.d 
-$ls -l
-컴퓨터가 부팅 시 자동으로 daemon이 띄워져야 할 때 .....
+`$cd /etc/rc3.d`  
+`$ls -l`  
+
+S로 시작하는건 컴퓨터가 부팅 시 자동으로 daemon이 띄워져야 할 때  
+K로 시작하는건 컴퓨터가 종료 시 자동으로 실행  
+뒤에 01,02 는 우선순위  
+_이름으로 link를걸어야함_  
+
+
 
 ## cron  
 주기적인 작업 실행 처리  
