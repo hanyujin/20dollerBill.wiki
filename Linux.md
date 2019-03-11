@@ -233,7 +233,7 @@ $ sudo passwd -u root
 $ sudo passwd -l root  
 $ su -root  
   
-[사용자 추가]  
+* 사용자 추가
 $ useradd -m newuser  
 $ cd /home  
 $ ls  
@@ -245,11 +245,11 @@ $ su -newuser
 $ sudo pwd   
 newuser도 sudo 명령을 쓸 수 있게 함.  
 
-[권한]  
+* 권한
 _  rw- rw- r-- 1 egoing egoing  0 Dec 4 23:19  perm.txt_  
 첫번째: 타입   
 두번째: access mode ( owner, group, other )   
-[권한추가/삭제]
+[권한추가/삭제]  
 `$ chomod o-r perm.txt`    
 모든 사람들에게 read 권한을 뺌    
 `$ chomod o+r perm.txt`  
@@ -282,6 +282,27 @@ rwxrwxrwx
   
 `$ chomod (ugoa)+-=(wrx)  `  
 u(user)g(group)o(other)a(all) +,-,=w (write)r(read)x(excute)  
+
+* 그룹 
+$ useradd -G {group-name} username     
+사용자를 추가하면서 그룹에 추가한다.    
+$ groupadd groupname  
+$ sudo !!  
+직전에 입력했던 명령어를 쓴다.  
+$ nano /etc/group  
+그룹확인한다.  
+$ usermod -a -G groupname anothername  
+groupname에 anothername 사용자를 추가한다.  
+$ chown root:groupname .  
+
+## 인터넷,네트워크 그리고 서버
+ip 주소 알아내기  
+1. `$ ip addr `  
+2. http://ipinfo.io/ip 접속  
+3. `$ curl ipinfo.io/ip`  
+
+curl 명령어는 public ip 출력   
+ip addr private ip 출력  
 
 
 ## 디렉토리 구조
