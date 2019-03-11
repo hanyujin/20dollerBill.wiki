@@ -283,7 +283,6 @@ rwxrwxrwx
 `$ chomod (ugoa)+-=(wrx)  `  
 u(user)g(group)o(other)a(all) +,-,=w (write)r(read)x(excute)  
 
-      
 
 ## 디렉토리 구조
 1. / – Root  
