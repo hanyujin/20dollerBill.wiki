@@ -11,3 +11,5 @@
 `$ use db_name;`  
 
 ### SQL(Structured Query Language)  
+`mysql> CREATE TABLE [table] ([column] VARCHAR(120), [another-column] DATETIME);`  
+
