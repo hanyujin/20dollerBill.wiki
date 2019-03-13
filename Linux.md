@@ -304,6 +304,20 @@ ip 주소 알아내기
 curl 명령어는 public ip 출력   
 ip addr private ip 출력  
 
+## ssh
+원격으로 쉘을 제어할 수 있는 방법   
+client -----> server  
+SSH Client   SSH server  
+
+`$ sudo api-get purge openssh-server openssh-client`  
+purge: 환경파일까지 모두 삭제됨  
+`$ sudo api-get install openssh-server openssh-client`  
+`$ sudo service ssh start`  
+`$ sudo ps aux | grep ssh `  
+
+`$ ip addr`  
+client에서 실행   
+`$ ssh hanyujin@xxx.xxx.x.xx`  
 
 ## 디렉토리 구조
 1. / – Root  
@@ -392,4 +406,5 @@ For examples, /media/cdrom for CD-ROM; /media/floppy for floppy drives;
 srv stands for service.  
 Contains server specific services related data.  
 For example, /srv/cvs contains CVS related data.  
+
 
