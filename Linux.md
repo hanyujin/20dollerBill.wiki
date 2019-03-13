@@ -318,6 +318,25 @@ purge: 환경파일까지 모두 삭제됨
 `$ ip addr`  
 client에서 실행   
 `$ ssh hanyujin@xxx.xxx.x.xx`  
+`$ exit`  
+`$ ssh -p 22 hanyujin@xxx.xxx.x.xx`  
+
+`$ ssh nano /etc/ssh/sshd_config`  
+port 22-> port 2222  (ssh 의 포트 설정을 바꿈)  
+`$ sudo service ssh restart`  
+
+`$ ssh -p 2222 hanyujin@xxx.xxx.x.xx`    
+client 에서 접속  
+
+### 포트 포워딩  
+`$ ip addr`  
+`$ ifconfig`  
+`$ ip route `  
+default via xxx.xxx.x.x   
+관리자 페이지> 포트포워드 설정   
+내부 ip 주소 변경 , 규칙이름, 외부포트(default route port),내부포트  
+
+`$ curl http://ipinfo.io/ip`  
 
 ## 디렉토리 구조
 1. / – Root  
