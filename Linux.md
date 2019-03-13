@@ -338,6 +338,27 @@ default via xxx.xxx.x.x
 
 `$ curl http://ipinfo.io/ip`  
 
+## 도메인  
+google.com(IPA)--> dns(domain name system)server --> 216.58.197.174  
+
+## hosts file   
+`$ elinks google.com`  
+`$ elinks http://localhost`  
+`$ nano /etc/hosts `  
+파일을 열고 127.0.0.1 google.com 추가   
+`$ elinks google.com`  
+로컬 웹서버가 뜸  
+hosts 파일을 먼저 검사하고 없으면 DNS서버에 접속해서 ip address을 알아냄  
+
+## DNA  
+$ cat /etc/resolv.conf  
+nameserver 168.126.63.1   
+nameserver 168.126.63.2 
+도메인 구입
+$ host egoing.ga
+$ dig +trace egoing.ga
+  
+
 ## 디렉토리 구조
 1. / – Root  
 Every single file and directory starts from the root directory.  
