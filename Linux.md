@@ -351,13 +351,18 @@ google.com(IPA)--> dns(domain name system)server --> 216.58.197.174
 hosts 파일을 먼저 검사하고 없으면 DNS서버에 접속해서 ip address을 알아냄  
 
 ## DNA  
-$ cat /etc/resolv.conf  
-nameserver 168.126.63.1   
-nameserver 168.126.63.2 
-도메인 구입
-$ host egoing.ga
-$ dig +trace egoing.ga
+`$ cat /etc/resolv.conf`      
+nameserver 168.126.63.1     
+nameserver 168.126.63.2   
+도메인 구입  
+`$ host egoing.ga`    
+`$ dig +trace egoing.ga`      
   
+## rsync  
+`$ rsync -a src dest`  
+dest 폴더에 src가 동기화됨.  
+`$ rsync -a src/ dest`  
+dest 폴더에 src폴더 안에 있는 파일이 모두 동기화됨.  
 
 ## 디렉토리 구조
 1. / – Root  
