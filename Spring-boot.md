@@ -13,7 +13,8 @@
 `$ SERVER_PORT=8000 java -jar /build/libs/learning-spring-boot-0.0.1-SNAPSHOT.jar `   
 
 * 리액티브 애플리케이션  
-난블로킹, 비동기 오퍼레이션의 개념이다. 여기서 비동기란, 폴링이나 백엔드 이벤트에 의해 답변의 나중에 제공된다는 것을 의미한다. 난블로킹이란 응답을 기다리지 않는다는 것을 의미한다.  
+난블로킹, 비동기 오퍼레이션의 개념이다. 여기서 비동기란, 폴링이나 백엔드 이벤트에 의해 답변의 나중에 제공된다는 것을 의미한다. 난블로킹이란 응답을 기다리지 않는다는 것을 의미한다.    
+
 
 * 푸시-기반 솔루션 대신 풀-기반 메커니즘을 사용해 전송되는 데이터양을 제어한다.    
 예를들어 이미지 페이지를 요청하는 경우    
@@ -108,7 +109,7 @@ RequestBody는 HTTP 요청 본문에서 데이터를 가져오도록 스프링�
 로깅 오퍼레이션을 프라미스와 함께 처리하려면 Monx<Void>를 제공하는 Flux.then()을 호출해야 한다.  
 스프링 웹 플럭스는 클라이언트가 요청할 때 결과를 구독해 프라미스를 잘 이행할 것이다.  
 
-* 리엑티브 ImageService 생성하기
+* 리엑티브 ImageService 생성하기  
 스프링 컨트롤러를 가능한 가볍게 유지한다. http 트래픽과 시스템 사이의 컨버터로 생각할 수 있다.  
 `@Service  `  
 `public class ImageService{`  
@@ -123,3 +124,26 @@ RequestBody는 HTTP 요청 본문에서 데이터를 가져오도록 스프링�
 스프링 부트는 이 클래스를 자동으로 검사해 인스턴스를 생성한다.    
 ResourceLoader 파일을 관리하는 데 사용되는 스프링 유틸리티 클래스다.  
 스프링 부트에 의해 자동으로 생성돼 생성자 주입을 통해 서비스에 주입된다.   
+UPLOAD_ROOT 이미지가 저장될 기본 폴더  
+`@Bean  `  
+`CommandLineRunner setUp() throws IOException{`  
+`return (args) -> { `  
+`FileSystemUtils.deleteRecursively(new File(UPLOAD_ROOT));   `  
+`Files.createDirectory(Paths.get(UPLOAD_ROOT));  `  
+`FileCopyUtils.copy("test file",new FileWriter(UPLOAD_ROOT+"/image.jpg"));`  
+`FileCopyUtils.copy("test file2",new FileWriter(UPLOAD_ROOT+"/bazinga.png"));`  
+`};`  
+`}`  
+@Bean은 ImageService가 생성될 때 이 메서드가 스프링 빈으로 등록될 객체를 리턴한다는 것을 나타낸다.  
+리턴된 Bean은 CommandLineRunner 이다. 애플리케이션 컨텍스트가 완전히 실현된 후에 스프링 부트는 모든
+ CommandLineRunner을 실행한다.  
+`public Flux<Image> findAllImage(){`  
+`try{`  
+`return Flux.fromIterable( Files.newDirectroryStream( Paths.get( UPLOAD_ROOT)))`  
+      `.map ( path -> new Image( path.hashCode(), path.getFileName().toString()));`  
+`} catch (IOException e){`  
+ `return Flux.empty();`  
+`}`  
+`}`  
+
+ 
