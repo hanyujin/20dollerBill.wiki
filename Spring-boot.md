@@ -72,3 +72,54 @@ flatMapping `["alpha","bravo"] -> [[ "a","l","p","h","a" ],[ "b","r","a","v","o"
 그리고 `["a","l","p","h","a","b","r","a","v","o"]` 단일 컬렉션으로 병합된다.  
 4. flatMap 그룹 키와 카운트 값을 한 쌍의 Mono 객체로 매핑한다.  
 
+* 모노/플럭스-기반 엔드포인트 표시  
+`@GetMapping(API_BASE_PATH + "/images")`  
+`Flux<Image> images(){`  
+  `return Flux.just(`  
+     `new Image("1","learning-spring-boot-cover.jpg"),`  
+     `new Image("2","learning-spring-boot-2nd-edition-cover.jpg"),`  
+     `new Image("1","bazinga.png")`  
+   `);`  
+`}`  
+Flux.just() 헬퍼를 사용해 다소 인위적인 목록을 리턴한다.  
+스프링 컨트롤러는 Flux<Image> 리액터 타입을 리턴하고, 적절한 시기에 이플로를 구둑하는 책임을 스프링에게 떠넘긴다.  
+`@Data`  
+`@NoArgConstructor`  
+`public class Image{`  
+   `private String id;`  
+   `private String name;`  
+`public Image(String id,String name){`  
+`this.id = id;`  
+`this.name =name;`  
+`}`  
+`}`  
+NoArgConstructor 인수가 없는 생성자를 생성하는 롬복 어노테이션    
+`@PostMapping(API_BASE_PATH + "/images")`  
+`Mono<Void> create(@RequestBody Flux<Image> images){`  
+`return images`  
+`.map(image->{`  
+`log.ingo("we will save" + image + "to a reactive database soon!");`  
+`return image;`  
+`})`  
+`.then();`  
+`}`  
+RequestBody는 HTTP 요청 본문에서 데이터를 가져오도록 스프링에 지시한다.    
+수신 데이터의 컨테이너는 Image 객체의 또 다른 Flux다.      
+로깅 오퍼레이션을 프라미스와 함께 처리하려면 Monx<Void>를 제공하는 Flux.then()을 호출해야 한다.  
+스프링 웹 플럭스는 클라이언트가 요청할 때 결과를 구독해 프라미스를 잘 이행할 것이다.  
+
+* 리엑티브 ImageService 생성하기
+스프링 컨트롤러를 가능한 가볍게 유지한다. http 트래픽과 시스템 사이의 컨버터로 생각할 수 있다.  
+`@Service  `  
+`public class ImageService{`  
+ `private static String UPLOAD_ROOT = "upload-dir";`  
+ `private final ResourceLoader resourceLoader;`  
+ `public ImageService(ResourceLoader resourceLoader){`  
+`this.resourceLoader = resourceLoader;`  
+`} `  
+`...`  
+`}`  
+@Service 서비스로 사용되는 스프링 빈이라는 것을 나타낸다.   
+스프링 부트는 이 클래스를 자동으로 검사해 인스턴스를 생성한다.    
+ResourceLoader 파일을 관리하는 데 사용되는 스프링 유틸리티 클래스다.  
+스프링 부트에 의해 자동으로 생성돼 생성자 주입을 통해 서비스에 주입된다.   
