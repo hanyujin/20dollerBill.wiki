@@ -12,4 +12,61 @@
 `$ java -jar /build/libs/learning-spring-boot-0.0.1-SNAPSHOT.jar  `  
 `$ SERVER_PORT=8000 java -jar /build/libs/learning-spring-boot-0.0.1-SNAPSHOT.jar `   
 
+* 리액티브 애플리케이션  
+난블로킹, 비동기 오퍼레이션의 개념이다. 여기서 비동기란, 폴링이나 백엔드 이벤트에 의해 답변의 나중에 제공된다는 것을 의미한다. 난블로킹이란 응답을 기다리지 않는다는 것을 의미한다.  
+
+* 푸시-기반 솔루션 대신 풀-기반 메커니즘을 사용해 전송되는 데이터양을 제어한다.    
+예를들어 이미지 페이지를 요청하는 경우    
+1) 일반적인 상황    
+`public interface MyRepository{`  
+ `   List<Image> findAll();`  
+`}`  
+2) 첫번째 솔루션 : 페이지의 크기와 원하는 페이지를 지정한다.  
+`public interface MyRepository{`  
+ `   Page<Image> findAll(Pageable p);`  
+`}`  
+3) 리액티브 스트림  
+`public interface MyRepository{`  
+ `   Flux<Image> findAll();`  
+`}`   
+
+* 리액터 타입 소개  
+리액티브 애플리케이션을 빌드하기 위해 프로젝트 리액터를 사용한다. 
+`Flux.just("alpha","bravo","charlie");  `  
+1.Flux 는 리액트의 기본 타입으로 0..N 아이템을 저장하는 컨테이너  
+클라이언트가 리액티브 스트림의 subscribe()메서드를 호출할 떄까지 그중 어느것도 사용하지 않는다.  
+이 경우 컨테이너는 문자열 세트를 보유한다.  
+2.just()는 고정 컬렉션을 구성하는 정적 헬퍼 메서드다.  
+fromArray(),fromIterable()및 fromStream()과 같은 다른 정적 헬퍼도 사용할 수 있따.
+따라서 기존 자바 컬렉션을 쉽게 연결할 수 있다.  
+
+* 플럭스는 무엇인가  
+비동기적으로 제공되는 여러 값을 의미한다. 이러한 값이 제공됐을 떄 모두 같은 스레드에 도착했다고 가정할 수 없다. 과거에는 자바가 단일 값 또는 동기식 블로킹 API에서 제공되는 컬렉션을 표현할 수 있었다.  
+또한 비동기 값에 대해 단일 값 타입(Future 및 CompletableFuture)이 있다.  
+다중처리, 난블로킹 값을 응집력 있게 처리하는 것이 프로젝트 리액터와 리액티브 스트림즈가 지향하는 것이다.
+
+`Flux.just("alpha","bravo","charlie"). subsribe(System.out::println);  `    
+일련의 함수 호출을 연결할 수 있다. 모든 함수 호출은 정확한 요소가 추출될 떄까지 지연된다. 
+ 
+`Flux.just(`  
+`Supplier<String>()->"alpha",    `  
+`Supplier<String>()->"bravo",    `  
+`Supplier<String>()->"charlie").    `  
+`subsribe(supplier->System.out.println(supplier.get());`        
+
+
+Flux.just("alpha","bravo","charlie")  
+.map(String::toUpperCase)
+.flatMap(s->Flux.fromArray(s.split("")))
+.groupBy(String::toString)
+.sort((o1,o2)->o1.key().compareTo(o2.key()))
+.flatMap(group->Mono.just(group.key()).and(group.count)))
+.map(keyAndcount)->keyAndCount
+->keyAndCount.getT1()+ "=>"+ keyAndCount.getT2())
+.subscribe(System.out::println);  
+1. 처음 리액터 플럭스에 번들로 포함돼 시작한다.
+2. 각 항목은 String::toUpperCase 를 사용해 대문자로 변환된다.
+3. 개발문자로 flatMap 된다.  
+flatMapping ["alpha","bravo"]->[["a","l","p","h","a"],["b","r","a","v","o"]]  
+그리고 ["a","l","p","h","a","b","r","a","v","o"] 단일 컬렉션으로 병합된다.  
 
