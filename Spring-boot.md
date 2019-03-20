@@ -55,18 +55,20 @@ fromArray(),fromIterable()및 fromStream()과 같은 다른 정적 헬퍼도 사
 `subsribe(supplier->System.out.println(supplier.get());`        
 
 
-Flux.just("alpha","bravo","charlie")  
-.map(String::toUpperCase)
-.flatMap(s->Flux.fromArray(s.split("")))
-.groupBy(String::toString)
-.sort((o1,o2)->o1.key().compareTo(o2.key()))
-.flatMap(group->Mono.just(group.key()).and(group.count)))
-.map(keyAndcount)->keyAndCount
-->keyAndCount.getT1()+ "=>"+ keyAndCount.getT2())
-.subscribe(System.out::println);  
+`Flux.just("alpha","bravo","charlie")  `  
+`.map(String::toUpperCase)`  
+`.flatMap(s->Flux.fromArray(s.split("")))`  
+`.groupBy(String::toString)`  
+`.sort((o1,o2)->o1.key().compareTo(o2.key()))`  
+`.flatMap(group->Mono.just(group.key()).and(group.count)))`  
+`.map(keyAndcount)->keyAndCount`  
+`->keyAndCount.getT1()+ "=>"+ keyAndCount.getT2())`  
+`.subscribe(System.out::println); `     
+
 1. 처음 리액터 플럭스에 번들로 포함돼 시작한다.
 2. 각 항목은 String::toUpperCase 를 사용해 대문자로 변환된다.
 3. 개발문자로 flatMap 된다.  
-flatMapping ["alpha","bravo"]->[["a","l","p","h","a"],["b","r","a","v","o"]]  
-그리고 ["a","l","p","h","a","b","r","a","v","o"] 단일 컬렉션으로 병합된다.  
+flatMapping `["alpha","bravo"] -> [[ "a","l","p","h","a" ],[ "b","r","a","v","o" ]]  `  
+그리고 `["a","l","p","h","a","b","r","a","v","o"]` 단일 컬렉션으로 병합된다.  
+4. flatMap 그룹 키와 카운트 값을 한 쌍의 Mono 객체로 매핑한다.  
 
