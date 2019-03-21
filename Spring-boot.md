@@ -145,5 +145,21 @@ UPLOAD_ROOT 이미지가 저장될 기본 폴더
  `return Flux.empty();`  
 `}`  
 `}`  
-
- 
+이미지 컨테이너 Flux<Image> 를 리턴한다.   
+해당 Files.newDirectroryStream()의 레이지 DirectroyStream 을 여는데 사용됨. 레이지 이터러블이므로 next()가 호출될 때까지 아무것도 가져오지 않아 리엑티브 플럭스에 적합.  
+`public Mono<Resource> findOneImage(String filename){`    
+`return Mono.fromSupplier(()->`   
+`resourceLoader.getResource(`  
+`"file:"+UPLOAD_ROOT+"/"+filename));`  
+`}`  
+이미지 한개만 처리하므로  Mono<Resource> 를 리턴한다. Mono는 하나의 컨테이너다. Resource는 파일의 추상타입이다. 클라이언트가 구독할 떄까지 파이리 가져오기를 지연시키려면 Mono.fromSupplier()로 래핑하고 getResource()를 람다 안에 넣는다.  
+Mono.just(resourceLoader.getResource(...)) 작성하면 메서드가 호출될 때 리소스 가져오기가 즉시 실행된다.    
+`public Mono<Void> createImage(Flux<FilePart> files){`  
+  `return files.flatMap(file ->file.transferTo(`  
+`Paths.get(UPLOAD_ROOT,file.filename()).toFile())).then();`  
+`}`  
+이 메서드는 결과값이 없음을 나타내는 Mono<Void> 를 리턴한다. 이 오퍼레이션을 실행하려면 구독을 위한 핸들이 필요하다.  
+들어오면 FilePart 객체의 Flux는 flatMap으로 매핑되므로 각 객체를 처리할 수 있다.  
+각 파일이 비어있는지 확인하기 위해 테스트한다.  
+코드의 핵심은 FilePart가 UPLOAD_ROOT 안에 새로운 파일로 저장되도록 콘텐츠를 전송하는것이다.  
+then()은 Mono<Void>를 리턴하는 Flux가 끝날 때까지 기다린다.  
