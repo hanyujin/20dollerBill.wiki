@@ -163,3 +163,59 @@ Mono.just(resourceLoader.getResource(...)) 작성하면 메서드가 호출될 �
 각 파일이 비어있는지 확인하기 위해 테스트한다.  
 코드의 핵심은 FilePart가 UPLOAD_ROOT 안에 새로운 파일로 저장되도록 콘텐츠를 전송하는것이다.  
 then()은 Mono<Void>를 리턴하는 Flux가 끝날 때까지 기다린다.  
+`public Mono<Void> deleteImage (String filename) {`  
+`return Mono.fromRunnable(() -> {`  
+`try {`  
+`File.deleteIfExists(Paths.get(UPLOAD_ROOT , filename));`  
+`}catch(IOException e) {`  
+ `throw new RuntimeException(e);`  
+`}`  
+`});`  
+`}`  
+구독할 때까지 실행하지 않으려면 Mono.fromRunnable()을 사용해 코드를 래핑하고 Runnable 을 강제 실행할 수 있는 람다식을 사용해야한다. 이것은 실행할 준비가 될 때까지 코드를 무시하도록 한다.   
+
+* 리액티브 파일 컨트롤러 생성하기  
+`@Controller   `  
+`public class HomeController {  `  
+`private static final String BASE_PATH = "/images";`  
+`private static final String FILENAME = "{filename:.+}";`    
+`private final ImageService imageService;`   
+`public HomeController (ImageService imageService) {`  
+`this.imageService = imageService ; `  
+`}`  
+FILENAME은 네고시에이션을 사용한다. "."을 포함한 파일명 패턴    
+`@GetMapping(value= BASE_PATH + "/" + FILENAME + "/raw" ,produces= MediaType.IMAGE_JPEG_VALUE)`  
+`@ResponseBody  `  
+`public Mono<ResponseEntity<?>> onRawImage( @PathVariable String filename ) {`  
+`return imageService.findOneImage( filename )`  
+`.map(resource-> {`  
+`try {`  
+`return ResponseEntity.ok()`  
+`.contentLength( resource.contentLength() ).body (new InputStreamResource(`  
+`resource.getInputStream()));`  
+`} catch(IOException e){`  
+`return ResponseEntity.badRequest().body("couldn't find "+filename+ e.getMessage());`  
+`}`  
+`});`  
+`}`  
+@ResponseBody  이 메서드의 응답이 http 응답 본문에 직접 작성됨을 나타낸다.  
+@PathVariable 플래그는 입력 filename이 경로의 {filename} 속성에서 추출된다.    
+Mono<ResponseEntity<?>> 는 단일 응답을 리액티브적으로 리턴한다는 것을 나타낸다.  
+ResponseEntity<?> 는 일반 HTTP 응답을 설명한다.   
+`@PostMapping (value =  BASE_PATH)`  
+`public Mono<String> createFile (@Request (name = "file" ) Flux<FilePart> files ) {`  
+`return imageService.createImage (files).then(Mono.just("redirct:/"));`  
+`}`  
+들어오는 FilePart 객체의 컬렉션은 Flux 로 표현된다.   
+파일의 플럭스는 처리할 이미지 서비스로 직접 전달된다.  
+.then()은 메서드가 완료되면 리턴하고 html 을 / 로 리다이렉트한다.  
+`@DeleteMapping(BASE_PATH+ "/"+ FILENAME)  `  
+`public Mono<String> deleteFile (@PathVariable String filename){`  
+`return imageService.deleteImage(filename).then(Mono.just("redirect:/"));  `  
+`}`  
+then을 이용해 삭제가 완료될 때까지 대기하고 Mono로 래핑된 redirect:/지시어를 되돌린다.
+`@GetMapping("/")`  
+`public Mono<String> index(Model model) {`  
+`model.addAttribute("images", imageService.findAllImages());`  
+`return Mono.just("index");`  
+`}`  
