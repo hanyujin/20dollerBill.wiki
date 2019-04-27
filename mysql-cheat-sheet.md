@@ -4,6 +4,12 @@
 3. /mysql/bin 이동  
 4. $ mysql -uroot -p   
 
+### macOS 설치
+1. https://www.mysql.com/products/community/  
+2. 다운로드 받음  
+3. `$ cd /usr/local/mysql/bin `
+4. ./mysql -uroot -p
+ 
 ### DATABASE 생성 삭제     
 `$ create database db_name;`  
 `$ drop database db_name;`  
